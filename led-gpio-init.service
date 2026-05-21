@@ -1,0 +1,26 @@
+[Unit]
+Description=LED & GPIO Sysfs Permission Init
+After=systemd-modules-load.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c " \
+sleep 1; \
+for led in red green blue; do \
+  if [ -d /sys/class/leds/$led ]; then \
+    chown -R ieclab:ieclab /sys/class/leds/$led/; \
+    chmod 775 -R /sys/class/leds/$led/; \
+  fi; \
+done; \
+echo 1106 > /sys/class/gpio/export; \
+sleep 1; \
+chown -R ieclab:ieclab /sys/class/gpio/gpio1106/; \
+chmod 775 -R /sys/class/gpio/gpio1106/; \
+sleep 3; \
+"
+
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

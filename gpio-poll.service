@@ -1,0 +1,16 @@
+[Unit]
+Description=GPIO Polling service
+After=led-gpio-init.service
+
+[Service]
+ExecStart=/bin/bash -lc 'source /home/ieclab/csc/ros_settings && exec /usr/bin/python3 -u /home/ieclab/csc/gpio_poll.py'
+Restart=always
+RestartSec=3
+User=ieclab
+WorkingDirectory=/home/ieclab/bags
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

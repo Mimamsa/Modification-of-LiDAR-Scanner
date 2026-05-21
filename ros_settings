@@ -1,0 +1,13 @@
+source /opt/ros/melodic/setup.bash
+source /home/ieclab/thirdParty/ws_livox/devel/setup.bash
+source /home/ieclab/thirdParty/ouster_ws/devel/setup.bash
+source /home/ieclab/LIO_ws/devel/setup.bash
+
+# === Remote ROS Setting === # 
+export ROS_IP=169.254.4.1   # Ip Address of eth0 (exists only while lidar is connected)
+REMOTE_IP=$ROS_IP
+export ROS_HOSTNAME=$REMOTE_IP
+# master ip
+export ROS_MASTER_URI=http://$ROS_HOSTNAME:11311
+echo ROS_HOSTNAME=$ROS_HOSTNAME,ROS_IP=$ROS_IP,ROS_MASTER=$ROS_MASTER_URI
+
